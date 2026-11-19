@@ -1,0 +1,34 @@
+{
+  "collectionName": "components_sections_service_grids",
+  "info": {
+    "displayName": "Grille de services",
+    "icon": "grid"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "limit": {
+      "type": "integer",
+      "default": 0
+    },
+    "buttonLabel": {
+      "type": "string"
+    },
+    "buttonUrl": {
+      "type": "string"
+    },
+    "cards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.service-card"
+    }
+  }
+}

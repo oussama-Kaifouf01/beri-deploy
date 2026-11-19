@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_sections_call_to_actions",
+  "info": {
+    "displayName": "Appel à l’action",
+    "icon": "cursor"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "body": {
+      "type": "text"
+    },
+    "primaryLabel": {
+      "type": "string"
+    },
+    "primaryUrl": {
+      "type": "string"
+    },
+    "secondaryLabel": {
+      "type": "string"
+    },
+    "secondaryUrl": {
+      "type": "string"
+    }
+  }
+}

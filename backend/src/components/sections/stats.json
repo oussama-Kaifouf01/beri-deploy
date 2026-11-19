@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_sections_stats",
+  "info": {
+    "displayName": "Bandeau de chiffres",
+    "icon": "chartBubble"
+  },
+  "options": {},
+  "attributes": {
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.stat"
+    }
+  }
+}

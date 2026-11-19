@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_shared_value_cards",
+  "info": {
+    "displayName": "Valeur",
+    "icon": "star"
+  },
+  "options": {},
+  "attributes": {
+    "number": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

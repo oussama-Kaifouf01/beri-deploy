@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_sections_article_lists",
+  "info": {
+    "displayName": "Liste d’articles",
+    "icon": "bulletList"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "limit": {
+      "type": "integer",
+      "default": 12
+    },
+    "footnote": {
+      "type": "text"
+    }
+  }
+}

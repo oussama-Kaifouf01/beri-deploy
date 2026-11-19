@@ -1,0 +1,74 @@
+{
+  "collectionName": "components_sections_comparisons",
+  "info": {
+    "displayName": "Comparatif et exemple",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "comparisonTitle": {
+      "type": "string"
+    },
+    "beforeTitle": {
+      "type": "string"
+    },
+    "afterTitle": {
+      "type": "string"
+    },
+    "beforeItems": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.list-item"
+    },
+    "afterItems": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.list-item"
+    },
+    "caseEyebrow": {
+      "type": "string"
+    },
+    "caseTitle": {
+      "type": "string"
+    },
+    "standardRevenue": {
+      "type": "string"
+    },
+    "shortStayRevenue": {
+      "type": "string"
+    },
+    "standardRevenueLabel": {
+      "type": "string"
+    },
+    "shortStayRevenueLabel": {
+      "type": "string"
+    },
+    "caseResult": {
+      "type": "string"
+    },
+    "caseDisclaimer": {
+      "type": "text"
+    },
+    "slogan": {
+      "type": "string"
+    },
+    "bottomNote": {
+      "type": "text"
+    },
+    "linkLabel": {
+      "type": "string"
+    },
+    "linkUrl": {
+      "type": "string"
+    }
+  }
+}

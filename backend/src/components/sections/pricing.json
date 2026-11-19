@@ -1,0 +1,42 @@
+{
+  "collectionName": "components_sections_pricings",
+  "info": {
+    "displayName": "Tarifs et offres",
+    "icon": "priceTag"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "offerEyebrow": {
+      "type": "string"
+    },
+    "offerTitle": {
+      "type": "string"
+    },
+    "offerDescription": {
+      "type": "text"
+    },
+    "plans": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.pricing-plan"
+    },
+    "footnote": {
+      "type": "text"
+    },
+    "buttonLabel": {
+      "type": "string"
+    },
+    "buttonUrl": {
+      "type": "string"
+    }
+  }
+}

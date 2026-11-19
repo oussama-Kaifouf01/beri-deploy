@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_shared_nav_links",
+  "info": {
+    "displayName": "Lien de navigation",
+    "icon": "link"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "url": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

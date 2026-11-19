@@ -1,0 +1,70 @@
+{
+  "collectionName": "components_sections_heroes",
+  "info": {
+    "displayName": "Bannière d’accueil",
+    "icon": "picture"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "highlight": {
+      "type": "string"
+    },
+    "body": {
+      "type": "text"
+    },
+    "primaryLabel": {
+      "type": "string"
+    },
+    "primaryUrl": {
+      "type": "string"
+    },
+    "secondaryLabel": {
+      "type": "string"
+    },
+    "secondaryUrl": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "imageUrl": {
+      "type": "string"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "imageAlt": {
+      "type": "string"
+    },
+    "badge": {
+      "type": "string"
+    },
+    "caption": {
+      "type": "string"
+    },
+    "cardEyebrow": {
+      "type": "string"
+    },
+    "cardTitle": {
+      "type": "string"
+    },
+    "cardBody": {
+      "type": "string"
+    },
+    "cardActionLabel": {
+      "type": "string"
+    },
+    "cardActionUrl": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_shared_steps",
+  "info": {
+    "displayName": "Étape",
+    "icon": "arrowRight"
+  },
+  "options": {},
+  "attributes": {
+    "number": {
+      "type": "string",
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

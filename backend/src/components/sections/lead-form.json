@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_sections_lead_forms",
+  "info": {
+    "displayName": "Formulaire de contact",
+    "icon": "envelop"
+  },
+  "options": {},
+  "attributes": {
+    "formType": {
+      "type": "enumeration",
+      "enum": ["estimate", "booking"],
+      "required": true
+    },
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "submitLabel": {
+      "type": "string"
+    }
+  }
+}

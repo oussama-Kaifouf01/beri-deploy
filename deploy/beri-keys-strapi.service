@@ -1,0 +1,25 @@
+[Unit]
+Description=Beri's Keys Strapi CMS
+After=network.target
+
+[Service]
+Type=simple
+User=beriweb
+Group=beriweb
+WorkingDirectory=/opt/frwebsite/backend
+EnvironmentFile=/etc/beri-keys/strapi.env
+Environment=NODE_ENV=production
+Environment=PATH=/opt/node-v22.23.5-linux-x64/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+UMask=0077
+ExecStart=/opt/node-v22.23.5-linux-x64/bin/npm run start
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/beriweb /opt/frwebsite/backend/.tmp /opt/frwebsite/backend/public/uploads /opt/frwebsite/backend/.cache
+
+[Install]
+WantedBy=multi-user.target

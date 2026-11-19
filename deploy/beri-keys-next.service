@@ -1,0 +1,28 @@
+[Unit]
+Description=Beri's Keys Next.js frontend
+After=network.target beri-keys-strapi.service
+Wants=beri-keys-strapi.service
+
+[Service]
+Type=simple
+User=berifront
+Group=berifront
+WorkingDirectory=/opt/frwebsite/frontend
+EnvironmentFile=/etc/beri-keys/frontend.env
+Environment=NODE_ENV=production
+Environment=HOSTNAME=127.0.0.1
+Environment=PORT=3100
+Environment=PATH=/opt/node-v22.23.5-linux-x64/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+UMask=0077
+ExecStart=/opt/node-v22.23.5-linux-x64/bin/npm run start -- --hostname 127.0.0.1 --port 3100
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/frwebsite/frontend/.next/cache
+
+[Install]
+WantedBy=multi-user.target

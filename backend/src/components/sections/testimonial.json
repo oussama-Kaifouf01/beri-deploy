@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_sections_testimonials",
+  "info": {
+    "displayName": "Témoignage client",
+    "icon": "quote"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "rating": {
+      "type": "string"
+    },
+    "quote": {
+      "type": "text"
+    },
+    "author": {
+      "type": "string"
+    },
+    "buttonLabel": {
+      "type": "string"
+    },
+    "buttonUrl": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_shared_service_cards",
+  "info": {
+    "displayName": "Carte de service",
+    "icon": "grid"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "summary": {
+      "type": "text"
+    },
+    "detail": {
+      "type": "richtext"
+    },
+    "icon": {
+      "type": "string"
+    },
+    "imageUrl": {
+      "type": "string"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

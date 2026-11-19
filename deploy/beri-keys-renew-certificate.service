@@ -1,0 +1,9 @@
+[Unit]
+Description=Renew the Beri's Keys TLS certificate
+After=network-online.target nginx.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/beri-keys/acme.env
+ExecStart=/usr/local/sbin/beri-keys-renew-certificate

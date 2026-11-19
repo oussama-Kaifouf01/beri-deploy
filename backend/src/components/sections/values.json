@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_sections_values",
+  "info": {
+    "displayName": "Valeurs",
+    "icon": "star"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.value-card"
+    }
+  }
+}

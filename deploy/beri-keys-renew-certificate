@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+
+certificate=/etc/lego/certificates/beri.lynel.space.crt
+before=$(stat -c %Y "$certificate")
+
+lego --path /etc/lego --email "${LEGO_EMAIL:?}" --domains beri.lynel.space --http --http.webroot /var/www/beri-acme renew --days 30
+
+after=$(stat -c %Y "$certificate")
+if [ "$before" != "$after" ]; then
+    systemctl reload nginx
+fi

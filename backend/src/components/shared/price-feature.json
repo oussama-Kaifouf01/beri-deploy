@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_shared_price_features",
+  "info": {
+    "displayName": "Élément inclus",
+    "icon": "check"
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

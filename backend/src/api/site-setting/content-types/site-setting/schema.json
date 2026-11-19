@@ -1,0 +1,84 @@
+{
+  "kind": "singleType",
+  "collectionName": "site_settings",
+  "info": {
+    "singularName": "site-setting",
+    "pluralName": "site-settings",
+    "displayName": "Réglages du site",
+    "description": "Identité, navigation, coordonnées et pied de page"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "brandName": {
+      "type": "string",
+      "required": true
+    },
+    "brandDescriptor": {
+      "type": "string"
+    },
+    "footerDescription": {
+      "type": "string"
+    },
+    "footerSlogan": {
+      "type": "string"
+    },
+    "phoneNumber": {
+      "type": "string"
+    },
+    "phoneLabel": {
+      "type": "string"
+    },
+    "phoneActionLabel": {
+      "type": "string"
+    },
+    "bookingLabel": {
+      "type": "string"
+    },
+    "consentText": {
+      "type": "text"
+    },
+    "footerCtaEyebrow": {
+      "type": "string"
+    },
+    "footerCtaTitle": {
+      "type": "string"
+    },
+    "footerCtaDescription": {
+      "type": "text"
+    },
+    "footerCtaButtonLabel": {
+      "type": "string"
+    },
+    "navigation": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.nav-link"
+    },
+    "footerLinks": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.nav-link"
+    },
+    "socialLinks": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.social-link"
+    },
+    "estimatePrivacyText": {
+      "type": "text"
+    },
+    "bookingPrivacyText": {
+      "type": "text"
+    },
+    "copyrightText": {
+      "type": "string"
+    },
+    "primaryColor": {
+      "type": "string",
+      "default": "#ffdd27"
+    }
+  }
+}
