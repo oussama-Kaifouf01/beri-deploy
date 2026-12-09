@@ -93,7 +93,38 @@ Pour contrôler les services :
 systemctl status beri-keys-next beri-keys-strapi
 ```
 
-## Avant la mise en ligne
+## Configuration locale du CMS
+
+Copiez backend/.env.example vers backend/.env et générez des valeurs secrètes
+aléatoires pour APP_KEYS, ADMIN_JWT_SECRET, API_TOKEN_SALT,
+TRANSFER_TOKEN_SALT, ENCRYPTION_KEY et JWT_SECRET. APP_KEYS accepte plusieurs
+valeurs séparées par des virgules. Par exemple, cette commande affiche une
+nouvelle valeur aléatoire à utiliser pour un secret :
+
+```sh
+node -e "console.log(require('node:crypto').randomBytes(32).toString('base64'))"
+```
+
+Lancez Strapi avec npm run develop dans backend/, puis ouvrez
+http://localhost:1337/admin pour créer votre administrateur. Les comptes et
+mots de passe locaux ne sont pas distribués dans le dépôt.
+
+Dans frontend/.env.local, renseignez STRAPI_API_URL et STRAPI_API_TOKEN.
+LOCAL_ADMIN_URL=http://localhost:1337/admin permet de rediriger le chemin
+/admin du frontend vers l’administration locale. Laissez cette variable vide
+sur l’hébergement public si cette redirection n’est pas souhaitée.
+
+Le jeton d’import a besoin de lire et créer les pages et articles, ainsi que
+de lire et modifier les réglages du site. Après npm run seed:cms, utilisez
+un jeton limité à la lecture des contenus et à la création des demandes.
+L’import crée et publie uniquement les entrées manquantes. Pour mettre à jour
+le site, modifiez une entrée dans Content Manager, puis publiez-la.
+
+Les rapports CLIENT-REVISIONS.md et SEO-AUDIT.md indiquent les approbations
+client restantes et les conditions des mesures. Les captures et rapports
+bruts sont conservés dans qa/.
+
+## Vérifications avant publication
 
 - Compléter les mentions légales et les informations de contact de la politique
   de confidentialité.
