@@ -1,8 +1,12 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { cacheLife } from "next/cache";
 import { getSiteSettings } from "@/lib/cms";
+import { fallbackSettings } from "@/lib/fallback-content";
+import { phone } from "@/lib/business";
+import { Navigation } from "@/components/navigation";
 
-type FaqItem = { question: string; answer: string };
+export { FaqList } from "@/components/faq-list";
 
 function SiteLink({ href, children }: { href: string; children: ReactNode }) {
   return href.startsWith("/") && !href.startsWith("//")
@@ -20,34 +24,28 @@ function SocialIcon({ icon }: { icon: string }) {
   return <span aria-hidden="true">{icon.slice(0, 1).toUpperCase()}</span>;
 }
 
+async function Copyright() {
+  "use cache";
+  cacheLife("days");
+  return <span>© {new Date().getFullYear()} Beri’s Keys — Tous droits réservés.</span>;
+}
+
 export async function SiteHeader() {
   const settings = await getSiteSettings();
-  const phoneHref = settings.phoneNumber.startsWith("tel:")
-    ? settings.phoneNumber
-    : `tel:${settings.phoneNumber}`;
 
   return (
     <header className="site-header">
       <div className="header-inner">
-        <Link className="brand" href="/" aria-label={`${settings.brandName}, accueil`}>
+        <Link className="brand" href="/">
           <span className="brand-name">{settings.brandName}<span className="brand-square" /></span>
           <span className="brand-subtitle">{settings.brandDescriptor}</span>
         </Link>
-        <nav className="desktop-nav" aria-label="Navigation principale">
-          {settings.navigation.map(({ label, url }) => <SiteLink key={`${label}-${url}`} href={url}>{label}</SiteLink>)}
-        </nav>
+        <Navigation links={settings.navigation} />
         <div className="header-actions">
-          <a className="phone-link" href={phoneHref}>☎ <span>{settings.phoneLabel}</span></a>
+          <a className="phone-link" href={phone.href}><span aria-hidden="true">☎</span> {phone.label}</a>
           <Link className="button button-black header-booking" href="/rendez-vous">{settings.bookingLabel}</Link>
         </div>
-        <details className="mobile-menu">
-          <summary aria-label="Ouvrir le menu"><span /><span /></summary>
-          <nav aria-label="Navigation mobile">
-            {settings.navigation.map(({ label, url }) => <SiteLink key={`${label}-${url}`} href={url}>{label}</SiteLink>)}
-            <Link className="button button-yellow" href="/rendez-vous">{settings.bookingLabel}</Link>
-            <a className="button button-outline" href={phoneHref}>{settings.phoneLabel}</a>
-          </nav>
-        </details>
+        <Navigation links={settings.navigation} mobile />
       </div>
     </header>
   );
@@ -60,11 +58,14 @@ export async function SiteFooter() {
       <div className="footer-main">
         <Link className="brand footer-brand" href="/">
           <span className="brand-name">{settings.brandName}<span className="brand-square" /></span>
-          <span className="brand-subtitle">{settings.footerDescription}</span>
         </Link>
-        <p className="footer-tagline">{settings.footerSlogan}</p>
+        <p className="footer-tagline">{settings.footerDescription}</p>
         <div className="footer-socials">
-          {settings.socialLinks.map((item) => (
+          {[...settings.socialLinks, ...fallbackSettings.socialLinks.filter((item) =>
+            !settings.socialLinks.some(({ url }) => url === item.url))].filter(({ url, icon }) =>
+            icon === "instagram" ? /^https:\/\/(?:www\.)?instagram\.com\/[\w.]+\/?$/.test(url) :
+              icon === "linkedin" && /^https:\/\/(?:www\.)?linkedin\.com\/(?:company|in)\/[\w-]+\/?$/.test(url)
+          ).map((item) => (
             <a href={item.url} key={`${item.label}-${item.url}`} target={item.url.startsWith("http") ? "_blank" : undefined} rel={item.url.startsWith("http") ? "noreferrer" : undefined} aria-label={`${item.label} de ${settings.brandName}`}>
               <SocialIcon icon={item.icon} />
             </a>
@@ -73,12 +74,38 @@ export async function SiteFooter() {
       </div>
       <div className="footer-bottom">
         <nav aria-label="Informations légales">
-          {settings.footerLinks.map(({ label, url }) => <SiteLink href={url} key={`${label}-${url}`}>{label}</SiteLink>)}
+          {fallbackSettings.footerLinks.map(({ label, url }) => <SiteLink href={url} key={url}>{label}</SiteLink>)}
         </nav>
-        <span>{settings.copyrightText}</span>
+        <Copyright />
       </div>
     </footer>
   );
+}
+
+export function MobileActions() {
+  return <nav className="mobile-sticky-cta" aria-label="Contact rapide">
+    <a href={phone.href}><span aria-hidden="true">☎</span> Appeler</a>
+    <Link href="/rendez-vous"><span aria-hidden="true">▦</span> Réserver un appel</Link>
+  </nav>;
+}
+
+export async function ContactCta() {
+  const settings = await getSiteSettings();
+  return <section className="closing-cta">
+    <div className="section-wrap closing-inner">
+      <div>
+        <p className="eyebrow">{settings.footerCtaEyebrow}</p>
+        <h2>{settings.footerCtaTitle.split(/(meilleur point de départ\.)/i).map((part, index) =>
+          /^meilleur point de départ\.$/i.test(part) ? <em key={index}>{part}</em> : part)}</h2>
+        <p>{settings.footerCtaDescription}</p>
+        <ul className="contact-reassurance"><li>Réponse rapide sous 24h</li><li>Échange personnalisé</li><li>Sans engagement</li></ul>
+      </div>
+      <div className="closing-actions">
+        <Link className="button button-yellow" href="/estimation">{settings.footerCtaButtonLabel}</Link>
+        <a className="button button-dark-outline" href={phone.href}>{phone.label}</a>
+      </div>
+    </div>
+  </section>;
 }
 
 export function PageIntro({
@@ -95,19 +122,6 @@ export function PageIntro({
       <p className="eyebrow"><span /> {eyebrow}</p>
       <h2>{title}</h2>
       {children && <p className="intro-copy">{children}</p>}
-    </div>
-  );
-}
-
-export function FaqList({ items }: { items: FaqItem[] }) {
-  return (
-    <div className="faq-list">
-      {items.map(({ question, answer }) => (
-        <details className="faq-item" key={question}>
-          <summary>{question}<span aria-hidden="true">+</span></summary>
-          <p>{answer}</p>
-        </details>
-      ))}
     </div>
   );
 }

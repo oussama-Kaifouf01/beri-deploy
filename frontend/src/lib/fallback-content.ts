@@ -1,4 +1,5 @@
 import type { SiteArticle, SitePage, SiteSettings } from "@/lib/content";
+import { approvedFaq, serviceGroups } from "./client-copy.ts";
 
 export const fallbackSettings: SiteSettings = {
   brandName: "Beri’s Keys",
@@ -10,7 +11,7 @@ export const fallbackSettings: SiteSettings = {
   phoneActionLabel: "Appeler",
   bookingLabel: "Réserver un appel",
   consentText: "J’accepte d’être recontacté(e) au sujet de ma demande.",
-  footerCtaEyebrow: "Et si cela ne vous convient pas ?",
+  footerCtaEyebrow: "Votre projet de location",
   footerCtaTitle: "Un premier échange, sans engagement.",
   footerCtaDescription: "Vous gardez la main sur votre logement.",
   footerCtaButtonLabel: "Réserver un appel gratuit",
@@ -23,12 +24,11 @@ export const fallbackSettings: SiteSettings = {
   ],
   footerLinks: [
     { label: "Mentions légales", url: "/mentions-legales" },
-    { label: "Confidentialité", url: "/confidentialite" },
+    { label: "Confidentialité", url: "/politique-de-confidentialite" },
     { label: "Gestion des cookies", url: "/cookies" },
   ],
   socialLinks: [
-    { label: "Instagram", url: "https://www.instagram.com/", icon: "instagram" },
-    { label: "LinkedIn", url: "https://www.linkedin.com/", icon: "linkedin" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/company/beri-s-keys", icon: "linkedin" },
   ],
   estimatePrivacyText: "Vos informations sont utilisées pour préparer votre estimation et vous recontacter à ce sujet.",
   bookingPrivacyText: "Vos informations sont utilisées pour traiter votre demande de rendez-vous et vous recontacter à ce sujet.",
@@ -185,13 +185,13 @@ const homepage: SitePage = {
       caseResult: "+40 % de revenus potentiels",
       caseDisclaimer: "Les revenus varient selon le logement, la saison et le marché ; une estimation personnalisée est nécessaire.",
       slogan: "Plus de revenus. Moins de contraintes.",
-      bottomNote: "Et si cela ne vous convient pas ? Premier échange gratuit et sans engagement. Vous gardez la main sur votre logement.",
+      bottomNote: "Un accompagnement personnalisé, un interlocuteur dédié et une totale transparence sur votre logement.",
       linkLabel: "Découvrir les services",
       linkUrl: "/services",
     },
     {
       __component: "sections.service-grid",
-      eyebrow: "Les pépites en plus",
+      eyebrow: "Services",
       title: "Confiez-nous votre bien, on s’occupe du reste.",
       intro: "Un service de conciergerie pensé pour valoriser votre logement et offrir un séjour serein à vos voyageurs.",
       limit: 6,
@@ -255,7 +255,7 @@ export const fallbackPages: Record<string, SitePage> = {
     sections: [
       {
         __component: "sections.service-grid",
-        eyebrow: "Les pépites en plus",
+        eyebrow: "Services",
         title: "Les bons soins, à chaque étape.",
         intro: "Un accompagnement attentif de la mise en ligne à chaque séjour.",
         cards: services,
@@ -280,8 +280,8 @@ export const fallbackPages: Record<string, SitePage> = {
         plans: [
           {
             name: "Location courte durée",
-            price: "20 %",
-            priceDescription: "TTC · commission sur les revenus locatifs",
+            price: "Sur devis",
+            priceDescription: "Commission sur les revenus locatifs",
             description: "Une prise en charge complète de votre location, de l’annonce au suivi des séjours.",
             highlighted: true,
             features: [
@@ -292,8 +292,8 @@ export const fallbackPages: Record<string, SitePage> = {
           },
           {
             name: "Location moyenne durée",
-            price: "15 %",
-            priceDescription: "Commission indicative",
+            price: "Sur devis",
+            priceDescription: "Commission sur les revenus locatifs",
             description: "Une formule adaptée aux locations de moyenne durée, selon les besoins de votre logement.",
             highlighted: false,
             features: [
@@ -318,7 +318,7 @@ export const fallbackPages: Record<string, SitePage> = {
     sections: [
       {
         __component: "sections.about",
-        eyebrow: "Mon histoire · Fondée en 2024",
+        eyebrow: "Mon histoire",
         title: "Pourquoi j’ai créé Beri’s Keys",
         body: "Je m’appelle Morgane, Berivan pour mes proches. C’est de là que vient « Beri’s Keys ».\n\nMa conviction : la location courte durée ne devrait pas être une source de stress pour les propriétaires.\n\nMon objectif : un accompagnement humain, rigoureux et rentable. Votre logement n’est pas un numéro dans un portefeuille : c’est le vôtre, et je le traite comme tel.",
         imageUrl: "/images/morgane.jpg",
@@ -326,7 +326,6 @@ export const fallbackPages: Record<string, SitePage> = {
         caption: "Morgane · Fondatrice",
         buttonLabel: "Parlons de votre logement",
         buttonUrl: "/rendez-vous",
-        founded: "Fondée en 2024",
       },
       {
         __component: "sections.values",
@@ -425,6 +424,49 @@ export const fallbackPages: Record<string, SitePage> = {
     ],
   },
 };
+
+const approvedServices = serviceGroups.flatMap((group) => group.services.map(([title, summary, detail, asset]) => ({
+  title, summary, detail, group: group.title,
+  imageUrl: asset ? `/images/service-${asset}.webp` : "",
+})));
+
+fallbackSettings.footerCtaTitle = "Parlons de votre logement. C’est le meilleur point de départ.";
+fallbackSettings.footerCtaDescription = "Partagez quelques informations et recevez une première estimation, puis échangeons 20 minutes. Sans engagement.";
+fallbackSettings.footerCtaButtonLabel = "PARLONS DE MON LOGEMENT";
+
+for (const page of Object.values(fallbackPages)) {
+  for (const section of page.sections) {
+    if (section.__component === "sections.faq") section.items = approvedFaq;
+    if (section.__component === "sections.service-grid") {
+      section.cards = approvedServices;
+      section.limit = page.slug === "home" ? 6 : 0;
+      section.buttonLabel = "La suite des pépites !";
+      section.buttonUrl = "/services#services-en-detail";
+    }
+    if (section.__component === "sections.hero") {
+      section.body = "Beri’s Keys gère votre location courte ou moyenne durée à Paris et en Île-de-France, de l’annonce au ménage, avec un accompagnement personnalisé.";
+    }
+    if (section.__component === "sections.comparison") {
+      section.intro = "De l’annonce au ménage, de la première réservation au reporting mensuel : vous ne gérez plus rien, vous gardez tout le contrôle.";
+      section.afterItems = [
+        { text: "Réponse en moins de 2 h, 7j/7" },
+        { text: "Tarifs optimisés et alignés sur votre objectif (revenus, occupation, saisonnalité)" },
+        { text: "Équipe dédiée, contrôle qualité" },
+        { text: "Un interlocuteur unique qui s’en occupe" },
+      ];
+      section.caseEyebrow = "Cas client · Exemple concret";
+      section.caseTitle = "3 pièces, 68 m² · Vitry-sur-Seine";
+      section.caseResult = "Environ +40 % de revenus dans cet exemple";
+      section.caseQuote = "Des revenus plus élevés, sans aucune charge mentale.";
+      section.caseAuthor = "Hubert Joula · Propriétaire d’un 3 pièces · Vitry-sur-Seine";
+    }
+    if (section.__component === "sections.process") section.title = "Prêts à collaborer ?";
+    if (page.slug === "home" && section.__component === "sections.testimonial") {
+      section.quote = "« Je recommande les yeux fermés la gestion d’un de mes appartements à Morgane, qui est très professionnelle, à l’écoute et surtout très disponible. Elle a tous les atouts que l’on recherche dans le domaine de la conciergerie. »";
+      section.author = "Dhelya Khan · Avis Google";
+    }
+  }
+}
 
 export const fallbackArticles: SiteArticle[] = [
   {

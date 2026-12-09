@@ -52,9 +52,9 @@ async function seedCollection(collection, entries) {
   let created = 0;
   for (const entry of entries) {
     if (await existingRecord(collection, entry.slug)) continue;
-    await request(collection, {
+    await request(`${collection}?status=published`, {
       method: "POST",
-      body: JSON.stringify({ data: entry, status: "published" }),
+      body: JSON.stringify({ data: entry }),
     });
     created += 1;
     console.log(`Created ${collection} entry: ${entry.slug}`);

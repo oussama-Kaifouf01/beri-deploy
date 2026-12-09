@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { PageLayout } from "@/components/page-layout";
 import { getArticle, getArticles, getMediaUrl } from "@/lib/cms";
 import type { CmsObject } from "@/lib/content";
+import { JsonLd } from "@/components/json-ld";
+import { pageMetadata, sharingImage, siteOrigin } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -27,10 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = await getArticle(slug);
   return article
-    ? {
-      title: article.seoTitle ?? article.title,
-      description: article.seoDescription ?? article.excerpt,
-    }
+    ? pageMetadata(`/blog/${slug}`, article.seoTitle ?? article.title, article.seoDescription ?? article.excerpt, getMediaUrl(article.cover, article.coverUrl) || sharingImage)
     : { title: "Article introuvable" };
 }
 
@@ -45,6 +44,8 @@ export default async function ArticlePage({ params }: Props) {
   if (!article) notFound();
 
   const image = getMediaUrl(article.cover as CmsObject | null, article.coverUrl);
+  const related = (await getArticles(4)).filter((entry) => entry.slug !== slug).slice(0, 3);
+  const url = new URL(`/blog/${slug}`, siteOrigin).href;
 
   return (
     <PageLayout
@@ -54,15 +55,31 @@ export default async function ArticlePage({ params }: Props) {
       showFooterCta={false}
     >
       <article className="legal-copy article-body">
+        <JsonLd data={{
+          "@context": "https://schema.org", "@type": "BlogPosting", headline: article.title,
+          description: article.excerpt, url, mainEntityOfPage: url, inLanguage: "fr-FR",
+          ...(image ? { image: new URL(image, siteOrigin).href } : {}),
+          ...(article.publishedAt ? { datePublished: article.publishedAt } : {}),
+          ...(article.author ? { author: { "@type": "Person", name: article.author.split(" · ")[0] } } : {}),
+          publisher: { "@type": "Organization", name: "Beri’s Keys", url: siteOrigin.origin },
+        }} />
         {image && (
           <div className="article-cover">
-            <Image src={image} alt="" fill priority unoptimized sizes="(max-width: 760px) 100vw, 960px" />
+            <Image src={image} alt="" fill preload unoptimized={!image.startsWith("/images/")} sizes="(max-width: 760px) 100vw, 960px" />
           </div>
         )}
         <p className="article-byline">{article.author} · {article.readTime}</p>
+        {article.publishedAt && <time className="article-byline" dateTime={article.publishedAt}>{new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "Europe/Paris" }).format(new Date(article.publishedAt))}</time>}
         <ArticleBody content={article.content} />
         <p className="blog-note">Chaque logement et chaque situation sont différents. Ces conseils généraux sont à adapter à vos besoins.</p>
         <Link className="text-link" href="/blog">← Retour au journal</Link>
+        <div className="hero-actions">
+          <Link className="button button-yellow" href="/estimation">Estimer mon logement</Link>
+          <Link className="button button-outline" href="/services">Découvrir les services</Link>
+        </div>
+        {related.length > 0 && <aside><h2>À lire aussi</h2><ul>{related.map((entry) => (
+          <li key={entry.slug}><Link href={`/blog/${entry.slug}`}>{entry.title}</Link></li>
+        ))}</ul></aside>}
       </article>
     </PageLayout>
   );
