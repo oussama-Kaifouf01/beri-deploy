@@ -6,6 +6,9 @@
   },
   "options": {},
   "attributes": {
+    "group": {
+      "type": "string"
+    },
     "title": {
       "type": "string",
       "required": true

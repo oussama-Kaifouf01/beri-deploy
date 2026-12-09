@@ -6,6 +6,12 @@
   },
   "options": {},
   "attributes": {
+    "caseQuote": {
+      "type": "text"
+    },
+    "caseAuthor": {
+      "type": "string"
+    },
     "eyebrow": {
       "type": "string"
     },

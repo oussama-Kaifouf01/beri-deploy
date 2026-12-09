@@ -64,8 +64,10 @@ export interface SectionsComparison extends Struct.ComponentSchema {
     beforeItems: Schema.Attribute.Component<'shared.list-item', true>;
     beforeTitle: Schema.Attribute.String;
     bottomNote: Schema.Attribute.Text;
+    caseAuthor: Schema.Attribute.String;
     caseDisclaimer: Schema.Attribute.Text;
     caseEyebrow: Schema.Attribute.String;
+    caseQuote: Schema.Attribute.Text;
     caseResult: Schema.Attribute.String;
     caseTitle: Schema.Attribute.String;
     comparisonTitle: Schema.Attribute.String;
@@ -317,6 +319,7 @@ export interface SharedServiceCard extends Struct.ComponentSchema {
   };
   attributes: {
     detail: Schema.Attribute.RichText;
+    group: Schema.Attribute.String;
     icon: Schema.Attribute.String;
     image: Schema.Attribute.Media<'images'>;
     imageUrl: Schema.Attribute.String;

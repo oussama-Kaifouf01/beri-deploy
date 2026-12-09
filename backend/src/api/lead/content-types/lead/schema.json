@@ -21,6 +21,17 @@
       "required": true,
       "maxLength": 120
     },
+    "firstName": {
+      "type": "string",
+      "maxLength": 59
+    },
+    "lastName": {
+      "type": "string",
+      "maxLength": 59
+    },
+    "properties": {
+      "type": "json"
+    },
     "email": {
       "type": "email",
       "required": true

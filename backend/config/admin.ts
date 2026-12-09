@@ -4,7 +4,7 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Admin => 
   auth: {
     secret: env('ADMIN_JWT_SECRET')!,
     cookie: {
-      secure: true,
+      secure: env.bool('ADMIN_COOKIE_SECURE', env('NODE_ENV') === 'production'),
       sameSite: 'lax',
     },
   },
