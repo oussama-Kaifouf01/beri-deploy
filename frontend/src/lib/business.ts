@@ -1,4 +1,4 @@
-export const phone = { label: "06 60 20 60 89", href: "tel:+33660206089" };
+export const phone = { label: "06 60 20 60 89", href: "https://wa.me/33660206089" };
 
 export function bookingUrl() {
   const configured = process.env.BOOKING_CALENDAR_URL;

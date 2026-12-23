@@ -25,7 +25,7 @@ export function Navigation({ links, mobile = false }: { links: NavLink[]; mobile
         <nav aria-label="Navigation mobile">
           {items}
           <Link className="button button-yellow" href="/rendez-vous" onClick={() => dialog.current?.close()}>Réserver un appel</Link>
-          <a className="button button-outline" href="tel:+33660206089">06 60 20 60 89</a>
+          <a className="button button-outline" href="https://wa.me/33660206089">06 60 20 60 89</a>
         </nav>
       </dialog>
     </div>

@@ -136,7 +136,7 @@ const homepage: SitePage = {
       primaryLabel: "Estimer mon logement",
       primaryUrl: "/estimation",
       secondaryLabel: "Appeler le 06 60 20 60 89",
-      secondaryUrl: "tel:+33660206089",
+      secondaryUrl: "https://wa.me/33660206089",
       note: "Premier échange gratuit · Sans engagement",
       imageUrl: "/images/living-room.jpg",
       imageAlt: "Salon lumineux d’un appartement parisien",
@@ -239,7 +239,7 @@ const homepage: SitePage = {
       primaryLabel: "Finaliser mon estimation",
       primaryUrl: "/estimation",
       secondaryLabel: "Appeler le 06 60 20 60 89",
-      secondaryUrl: "tel:+33660206089",
+      secondaryUrl: "https://wa.me/33660206089",
     },
   ],
 };
