@@ -221,10 +221,19 @@ textarea:focus-visible {
 }
 
 .button-yellow {
-  border-color: var(--yellow);
+  border: 3px solid var(--ink);
   background: var(--yellow);
   color: var(--ink);
+  min-height: 56px;
+  padding-inline: 26px;
+  box-shadow: 5px 6px 0 var(--ink);
+  font-size: 15px;
+  font-weight: 800;
 }
+
+.button-yellow:hover { transform: translate(-1px, -2px); box-shadow: 6px 8px 0 var(--ink); }
+.button-yellow:active { transform: translate(3px, 4px); box-shadow: 2px 2px 0 var(--ink); }
+.button-yellow span[aria-hidden="true"], .button-yellow > span:last-child { margin-left: 12px; font-size: 1.35em; line-height: .7; }
 
 .button-black {
   border-color: var(--ink);
