@@ -28,7 +28,7 @@ function HeroSection({ section }: { section: CmsSection }) {
     asText(section.imageUrl, "/images/living-room.jpg"),
   );
   const primaryUrl = asText(section.primaryUrl, "/estimation");
-  const secondaryUrl = asText(section.secondaryUrl, "tel:+33660206089");
+  const secondaryUrl = asText(section.secondaryUrl, "https://wa.me/33660206089");
   return (
     <section className="hero section-wrap">
       <div className="hero-copy">
@@ -352,7 +352,7 @@ function CallToActionSection({ section }: { section: CmsSection }) {
         </div>
         <div className="closing-actions">
           {section.primaryLabel && <PageLink className="button button-yellow" href={asText(section.primaryUrl, "/estimation")}>{asText(section.primaryLabel)} <span aria-hidden="true">→</span></PageLink>}
-          {section.secondaryLabel && <PageLink className="button button-dark-outline" href={asText(section.secondaryUrl, "tel:+33660206089")}>{asText(section.secondaryLabel)}</PageLink>}
+          {section.secondaryLabel && <PageLink className="button button-dark-outline" href={asText(section.secondaryUrl, "https://wa.me/33660206089")}>{asText(section.secondaryLabel)}</PageLink>}
         </div>
       </div>
     </section>

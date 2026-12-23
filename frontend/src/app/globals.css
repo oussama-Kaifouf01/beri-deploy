@@ -475,6 +475,18 @@ h2 em {
   line-height: 1.35;
 }
 
+.subpage:has(.about-hero) .proof-bar {
+  width: 100%;
+  margin-bottom: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--cream);
+  box-shadow: none;
+  padding-block: 28px;
+}
+
+.subpage:has(.about-hero) .proof-item { justify-content: center; border-right: 0; }
+
 .proof-note {
   color: #e1b800;
   font-size: 15px;
