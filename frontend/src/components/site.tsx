@@ -37,7 +37,7 @@ export async function SiteHeader() {
     <header className="site-header">
       <div className="header-inner">
         <Link className="brand" href="/">
-          <span className="brand-name">{settings.brandName}<span className="brand-square" /></span>
+          <span className="brand-name"><b>BK</b> {settings.brandName}</span>
           <span className="brand-subtitle">{settings.brandDescriptor}</span>
         </Link>
         <Navigation links={settings.navigation} />
@@ -57,7 +57,7 @@ export async function SiteFooter() {
     <footer className="site-footer">
       <div className="footer-main">
         <Link className="brand footer-brand" href="/">
-          <span className="brand-name">{settings.brandName}<span className="brand-square" /></span>
+          <span className="brand-name"><b>BK</b> {settings.brandName}</span>
         </Link>
         <p className="footer-tagline">{settings.footerDescription}</p>
         <div className="footer-socials">

@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
-import PillNav from "@/components/PillNav";
 
 type NavLink = { label: string; url: string };
 
@@ -16,24 +15,7 @@ export function Navigation({ links, mobile = false }: { links: NavLink[]; mobile
       aria-current={pathname === url ? "page" : url !== "/" && pathname.startsWith(`${url}/`) ? "location" : undefined}>{label}</Link>
   ));
   if (!mobile) {
-    const active = links.find(({ url }) => pathname === url || (url !== "/" && pathname.startsWith(`${url}/`)));
-    return <PillNav
-      className="desktop-nav"
-      items={links.map(({ label, url }) => ({ label, href: url }))}
-      activeHref={active?.url ?? ""}
-      linkComponent={Link}
-      theme="light"
-      size="md"
-      surface="solid"
-      itemStyle="pill"
-      hoverEffect="fill"
-      indicator="dot"
-      highlightColor="#ffdd27"
-      highlightTextColor="#171717"
-      barColor="#f5f0e7"
-      textColor="#171717"
-      ariaLabel="Navigation principale"
-    />;
+    return <nav className="desktop-nav" aria-label="Navigation principale">{items}</nav>;
   }
   return (
     <div className="mobile-menu">
